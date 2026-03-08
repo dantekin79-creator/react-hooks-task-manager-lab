@@ -1,135 +1,89 @@
-# Lab: Task Manager
+# React Hooks Task Manager Lab
 
-## Overview
-In this lab, we’ll build a Task Manager application that allows users to add, complete, and search tasks. Utilizing the hooks of `useRef` to persist values without re-rendering, `useId` to generate unique IDs for accessibility and controlled components, and `useContext` for global state management.
+A React application built to demonstrate the use of modern React hooks like `useContext`, `useRef`, and `useId` for managing a task list with add, complete, and search functionalities.
 
-## Task 1: Define the Problem
-The frontend is set up, but the application lacks interactivity and state management.
+## Description
 
-As a user, I should be able to:
-- Add a new task using a form (`useId`)
-- Mark tasks as completed (`useContext`)
-- Search tasks dynamically (`useRef`)
+This project is a task manager that allows users to:
+- Add new tasks using a form with unique IDs for accessibility (`useId`).
+- Mark tasks as completed or undo them (`useContext` for global state).
+- Search and filter tasks dynamically (`useRef` for input reference).
 
-## Task 2: Determine the Design
-Determine state and props needed for each component:
-- Global states (`useContext`)
-- Persistent Values (`useRef`)
-- Unique IDs (`useId`)
+The app uses a JSON server as a mock backend to persist data.
 
-## Task 3: Develop the Code
-### Implement Global State with `useContext`
-- Create `TaskProvider` as global state within `TaskContext.jsx`
-- Replace tasks state in app with context
+## Visuals
 
-### Mark Task
-- Implement `toggleComplete` function within `TaskContext.jsx`
-- Call `toggleComplete` upon clicking task button
+![Task Manager Screenshot](./public/Screenshot%202026-03-08%20193249.png)
 
-### Submit Tasks
-- Apply `useId` on form input
-- Implement `addTask` function within `TaskContext.jsx`
-- Call `addTask` within submit
+## Installation
 
-### Implement Search Functionality
-- Implement `useRef` on search input
-- Implement filter on task context
+1. Fork and clone the repository from GitHub.
+2. Navigate to the project directory.
+3. Install dependencies:
+   ```sh
+   npm install
+   ```
 
-## Task 4: Test and Refine
-Debug and test during development using the provided test suite and React DevTools in Chrome.
+## Usage
 
-## Task 5: Document and Maintain
-- Commit as you go, writing meaningful commit messages
-- Push commit history to GitHub periodically and when lab is complete
-
-## Tools and Resources
-- GitHub Repo: 
-- `useRef`: [React useRef](https://react.dev/reference/react/useRef)
-- `useContext`: [React useContext](https://react.dev/reference/react/useContext)
-- `useId`: [React useId](https://react.dev/reference/react/useId)
-
-## Instructions
-### Set Up
-Before we begin coding, let's complete the initial setup for this lesson:
-
-#### Fork and Clone
-- Go to the provided GitHub repository link.
-- Fork the repository to your GitHub account.
-- Clone the forked repository to your local machine.
-
-#### Open and Run File
-- Open the project in VSCode.
-- Run `npm install` to install all necessary dependencies.
-
-## Instructions
-### Task 1: Define the Problem
-The frontend is set up, but the application lacks interactivity and state management.
-
-As a user, I should be able to:
-- Add a new task using a form (`useId`)
-- Mark tasks as completed (`useContext`)
-- Search tasks dynamically (`useRef`)
-
-### Task 2: Determine the Design
-Determine state and props needed for each component.
-
-### Task 3: Develop, Test, and Refine the Code
-#### Open React application in browser
+### Start the React App
 ```sh
 npm run dev
 ```
+Opens the app on `http://localhost:5173`.
 
-#### Run the included backend
+### Start the Backend
 ```sh
-npm run server
+npx json-server db.json -p 6001
 ```
+Runs the mock API on `http://localhost:6001`.
 
-#### Run test suite
+### Run Tests
 ```sh
 npm run test
 ```
+Executes the Vitest test suite.
 
-### Create feature branch
-#### Implement Global State with `useContext`
-- Create `TaskProvider` as global state within `TaskContext.jsx`
-- Replace tasks state in app with context
-- Update `App` within `main.jsx` to be wrapped in `TaskProvider`
+### Features
+- **Add Task**: Enter a task in the form and submit to add it to the list.
+- **Complete Task**: Click the "Complete" button to mark a task as done; click "Undo" to revert.
+- **Search Tasks**: Type in the search bar to filter tasks by title (case-insensitive).
 
-#### Mark Task
-- Implement `toggleComplete` function within `TaskContext.jsx`
-- Ensure `toggleComplete` function edits both the `db.json` and page
-- Call `toggleComplete` upon clicking task button
+## Support
 
-#### Submit Tasks
-- Apply `useId` on form input
-- Implement `addTask` function within `TaskContext.jsx`
-- Call `addTask` within submit
+If you encounter issues, check the following:
+- Ensure Node.js and npm are installed.
+- Verify ports 5173 and 6001 are available.
+- Use React DevTools for debugging state.
 
-#### Implement Search Functionality
-- Implement `useRef` on search input
-- Implement filter task context on `TaskList`
+For further help, open an issue on GitHub.
 
-### Push feature branch and open a PR on GitHub
-- Merge to main
+## Roadmap
 
-## Task 4: Document and Maintain
-### Best Practice documentation steps:
-- Add comments to code to explain purpose and logic
-- Clarify intent/functionality of code to other developers
-- Add screenshot of completed work included in Markdown in `README.md`
-- Update `README.md` text to reflect the functionality of the application following [Make a README](https://makeareadme.com)
-- Delete any stale branches on GitHub
-- Remove unnecessary/commented-out code
-- If needed, update `.gitignore` to remove sensitive data
+Future enhancements could include:
+- User authentication
+- Task categories or priorities
+- Persistent storage with a real database
+- Mobile responsiveness
 
-## Submission
-Once all tests are passing and working code is pushed to the GitHub main branch, submit your GitHub repo through Canvas using CodeGrade.
+## Contributing
 
-## Grading Criteria
-The application passes all test suites.
+Contributions are welcome! Please follow these steps:
+1. Create a feature branch.
+2. Make changes and add tests.
+3. Submit a pull request.
 
-Ensure the application:
-- Loads tasks with context.
-- Submits new task with `useId`
-- Marks tasks as complete.
-- Filters tasks shown on the page by a search input.
+Ensure code follows React best practices and includes comments.
+
+## Authors and Acknowledgments
+
+- Built as part of a React hooks learning lab.
+- Thanks to the React team for excellent documentation.
+
+## License
+
+This project is for educational purposes. See LICENSE for details.
+
+## Project Status
+
+Completed lab project with all features implemented and tested.
